@@ -414,10 +414,6 @@
     padding: 20px;
   }
 
-  .b-float {
-    display: none;
-  }
-
   .b-sticky {
     display: block;
     position: fixed;
