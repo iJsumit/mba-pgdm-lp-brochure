@@ -5189,9 +5189,9 @@ ul.jqphone-flags-list,
 /* Global Exposure: show every partner logo in a compact 3-column grid on mobile.
    Desktop layout remains unchanged. */
 @media (max-width: 640px) {
-  #global {
+  /* #global {
     padding: 38px 0 34px;
-  }
+  } */
 
   #global .b-global-heading {
     margin-bottom: 20px;
