@@ -1,8 +1,3 @@
-/* =========================================================
-   Jaipuria · Apply MBA/PGDM 2027 · Option 3 – web version of the
-   Admission Brochure (PGDM 2027-29). Palette and heading style
-   follow the brochure: bold uppercase headings on gradient bars.
-   ========================================================= */
 :root {
   --ink: #2b2a2e;
   --text: #46424a;
@@ -59,12 +54,6 @@ button {
 sup {
   font-size: .6em;
 }
-
-/* .b-wrap {
-  max-width: var(--wrap);
-  margin: 0 auto;
-  padding: 0 22px;
-} */
 
 .b-wrap {
   max-width: var(--wrap);
@@ -2494,21 +2483,7 @@ ul.jqphone-flags-list,
   color: var(--copper) !important;
 }
 
-
-
-
-
 /* =================== RESPONSIVE =================== */
-
-
-
-
-
-
-
-
-
-
 .b-sec--cream .b-faq {
   background: #fff;
 }
@@ -2765,13 +2740,6 @@ ul.jqphone-flags-list,
   background: linear-gradient(135deg, #65cfc5, #ed6f9d);
 }
 
-
-
-
-
-
-
-
 /* ===== Single-row, horizontally navigable recruiter tabs ===== */
 #recruiters .b-tabs {
   display: flex;
@@ -2854,11 +2822,6 @@ ul.jqphone-flags-list,
   outline-offset: 3px;
 }
 
-
-
-
-
-
 /* ===== Placement section: balanced, responsive placement highlight ===== */
 #placements {
   padding: 44px 0;
@@ -2892,7 +2855,6 @@ ul.jqphone-flags-list,
 }
 
 .b-placement-split .b-bigstats {
-  /* grid-template-columns: repeat(3, minmax(0, 1fr)); */
   grid-template-columns: max-content max-content max-content;
   gap: 0;
   margin: 2px 0 22px;
@@ -2929,13 +2891,6 @@ ul.jqphone-flags-list,
   align-self: flex-start;
   margin-top: 0;
 }
-
-
-
-
-
-
-
 
 /* ===== Rankings: compact horizontal recognition cards ===== */
 #rankings {
@@ -2981,7 +2936,6 @@ ul.jqphone-flags-list,
 .b-aacsb-stats>div {
   min-width: 0;
   display: flex;
-  /* flex-direction: column; */
   flex-direction: row;
   gap: 10px;
   align-items: center;
@@ -3062,13 +3016,6 @@ ul.jqphone-flags-list,
   font-size: 10.5px;
   line-height: 1.3;
 }
-
-
-
-
-
-
-
 
 /* ===== Global Exposure: logo-first partner carousel ===== */
 .b-global {
@@ -3226,13 +3173,6 @@ ul.jqphone-flags-list,
   letter-spacing: .2px;
 }
 
-
-
-
-
-
-
-
 /* Global exposure refinements: transparent partner tiles and native brochure heading */
 .b-global-heading {
   display: block;
@@ -3254,7 +3194,6 @@ ul.jqphone-flags-list,
   border-color: rgba(142, 71, 121, .38);
 }
 
-
 /* Match Global Exposure heading to the centered two-line brochure section titles */
 .b-global-heading .b-tag {
   max-width: none;
@@ -3266,7 +3205,6 @@ ul.jqphone-flags-list,
   margin-left: auto;
   margin-right: auto;
 }
-
 
 /* Global partner cards: restore white card backgrounds */
 .b-global-card {
@@ -3291,9 +3229,6 @@ ul.jqphone-flags-list,
   font-size: 12px;
   letter-spacing: .9px;
 }
-
-
-
 
 /* One Jaipuria banner: reused from the previous LP, directly after Global Exposure */
 .b-one-jaipuria {
@@ -3334,10 +3269,6 @@ ul.jqphone-flags-list,
 .b-alum-arrow:hover {
   color: #111;
 }
-
-
-
-
 
 /* ===== Alumni showcase: paged carousel matching the previous LP ===== */
 .b-alum-carousel {
@@ -3472,11 +3403,6 @@ ul.jqphone-flags-list,
   color: #555;
 }
 
-
-
-
-
-
 /* Alumni cards only: existing 17,000+ banner and stats remain untouched */
 .b-alum-viewport {
   overflow: hidden;
@@ -3560,8 +3486,6 @@ ul.jqphone-flags-list,
   font-size: 15px;
   color: rgba(15, 23, 42, .55);
   font-weight: 700;
-  /*  padding-bottom:10px;*/
-  /*  border-bottom:1px solid rgba(15,23,42,.14);*/
 }
 
 .b-alum-now {
@@ -3595,11 +3519,9 @@ ul.jqphone-flags-list,
 }
 
 .b-alum-logo {
-  /*  height:50px;*/
   height: auto;
   width: 60%;
   object-fit: contain;
-  /*  opacity:.92;*/
 }
 
 /* Remove arrows (if they exist elsewhere) */
@@ -3631,7 +3553,6 @@ ul.jqphone-flags-list,
   transform: scale(1.2);
 }
 
-/*.b-alum-nav:hover{ transform: translateY(-1px); }*/
 /* ===== FAQ ===== */
 .faq {
   padding: 20px 0;
@@ -3853,20 +3774,6 @@ ul.jqphone-flags-list,
   transform: none;
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 /* Alumni cards: compact name/batch row with centered details */
 #alumni .b-alum-carousel {
   position: relative;
@@ -3906,8 +3813,6 @@ ul.jqphone-flags-list,
   overflow: visible;
   border: 0;
   border-radius: 12px;
-  /* background: #f2efea; */
-  /* background: f8f7fb; */
   background: linear-gradient(135deg, #fbf7f5 0%, #f5f3fa 52%, #f8f7fb 100%);
   box-shadow: 0 8px 20px rgba(20, 34, 48, .11);
   text-align: center;
@@ -4033,17 +3938,7 @@ ul.jqphone-flags-list,
   justify-content: center;
 }
 
-
-
-
-
-
-
 /* Mobile-only placement stats: prevent LPA/recruiter figures from colliding */
-
-
-
-
 /* Portrait must stay behind the white information panel */
 #alumni .b-alum-photo,
 #alumni .b-alum-photo img {
@@ -4140,13 +4035,6 @@ ul.jqphone-flags-list,
   outline: 3px solid rgba(91, 155, 213, .7);
   outline-offset: 3px;
 }
-
-
-
-
-
-
-
 
 /* ===== Differentiators: six-state responsive mosaic ===== */
 #differentiators .b-diff-grid {
@@ -4384,35 +4272,6 @@ ul.jqphone-flags-list,
   }
 }
 
-/* Individual, verified Unsplash photos. All are free to use under the Unsplash License. */
-#differentiators #usp-1 {
-  background-image: url("https://images.unsplash.com/photo-1779358296802-715fc9fbc152?auto=format&fit=crop&w=1400&q=82");
-}
-
-#differentiators #usp-2 {
-  background-image: url("https://images.unsplash.com/photo-1753613648120-d2c8d1d49002?auto=format&fit=crop&w=1400&q=82");
-}
-
-#differentiators #usp-3 {
-  background-image: url("https://images.unsplash.com/photo-1758270705317-3ef6142d306f?auto=format&fit=crop&w=1400&q=82");
-}
-
-#differentiators #usp-4 {
-  background-image: url("https://images.unsplash.com/photo-1681949287382-052ea3954a51?auto=format&fit=crop&w=1400&q=82");
-}
-
-#differentiators #usp-5 {
-  background-image: url("https://images.unsplash.com/photo-1662148931332-d5a014aa255a?auto=format&fit=crop&w=1400&q=82");
-}
-
-#differentiators #usp-6 {
-  background-image: url("https://images.unsplash.com/photo-1743356806915-99d6cf6edae5?auto=format&fit=crop&w=1400&q=82");
-}
-
-
-
-
-
 
 /* ===== Fix hover reliability, prevent transform conflicts, tighten expanded cards ===== */
 #differentiators .b-diff-card {
@@ -4581,17 +4440,12 @@ ul.jqphone-flags-list,
   position: absolute;
   inset: 0;
   z-index: -1;
-  /* background: linear-gradient(90deg, rgba(19, 18, 35, .88) 0%, rgba(25, 22, 42, .72) 58%, rgba(25, 22, 42, .18) 100%),
-    linear-gradient(0deg, rgba(20, 18, 35, .48), transparent 65%); */
-
-
   background: linear-gradient(to top,
       rgba(19, 18, 35, 0.85) 0%,
       rgba(19, 18, 35, 0.80) 50%,
       rgba(19, 18, 35, 0.50) 65%,
       rgba(19, 18, 35, 0.30) 80%,
       transparent 100%);
-
 }
 
 #differentiators .b-usp-panel__content {
@@ -4654,31 +4508,6 @@ ul.jqphone-flags-list,
   background: #ef91b8;
 }
 
-/* Individual image per selected USP panel. */
-#differentiators [data-usp-panel="1"] {
-  background-image: url("https://images.unsplash.com/photo-1779358296802-715fc9fbc152?auto=format&fit=crop&w=1800&q=85");
-}
-
-#differentiators [data-usp-panel="2"] {
-  background-image: url("https://images.unsplash.com/photo-1753613648120-d2c8d1d49002?auto=format&fit=crop&w=1800&q=85");
-}
-
-#differentiators [data-usp-panel="3"] {
-  background-image: url("https://images.unsplash.com/photo-1758270705317-3ef6142d306f?auto=format&fit=crop&w=1800&q=85");
-}
-
-#differentiators [data-usp-panel="4"] {
-  background-image: url("https://images.unsplash.com/photo-1681949287382-052ea3954a51?auto=format&fit=crop&w=1800&q=85");
-}
-
-#differentiators [data-usp-panel="5"] {
-  background-image: url("https://images.unsplash.com/photo-1662148931332-d5a014aa255a?auto=format&fit=crop&w=1800&q=85");
-}
-
-#differentiators [data-usp-panel="6"] {
-  background-image: url("https://images.unsplash.com/photo-1743356806915-99d6cf6edae5?auto=format&fit=crop&w=1800&q=85");
-}
-
 #differentiators .b-usp-panel.is-active .b-usp-panel__content {
   animation: uspPanelIn 420ms ease both;
 }
@@ -4699,13 +4528,6 @@ ul.jqphone-flags-list,
   outline: 3px solid rgba(91, 155, 213, .75);
   outline-offset: 3px;
 }
-
-
-
-
-
-
-
 
 /* ===== Rankings: one compact aligned row for AACSB and NIRF ===== */
 #rankings {
@@ -5254,14 +5076,22 @@ ul.jqphone-flags-list,
   width: 100%;
   padding-inline: 48px;
 }
+
 #recruiters .b-carousel--logos .b-car-btn {
   display: grid !important;
   top: 50%;
   transform: translateY(-50%);
   z-index: 2;
 }
-#recruiters .b-carousel--logos .b-car-prev { left: 4px; }
-#recruiters .b-carousel--logos .b-car-next { right: 4px; }
+
+#recruiters .b-carousel--logos .b-car-prev {
+  left: 4px;
+}
+
+#recruiters .b-carousel--logos .b-car-next {
+  right: 4px;
+}
+
 #recruiters #bLogos {
   box-sizing: border-box;
   display: flex;
@@ -5280,7 +5110,11 @@ ul.jqphone-flags-list,
   overscroll-behavior-x: contain;
   scrollbar-width: none;
 }
-#recruiters #bLogos::-webkit-scrollbar { display: none; }
+
+#recruiters #bLogos::-webkit-scrollbar {
+  display: none;
+}
+
 #recruiters .b-logo-page {
   box-sizing: border-box;
   display: grid;
@@ -5296,7 +5130,8 @@ ul.jqphone-flags-list,
   scroll-snap-align: start;
   scroll-snap-stop: always;
 }
-#recruiters .b-logo-page > .b-logo {
+
+#recruiters .b-logo-page>.b-logo {
   box-sizing: border-box;
   display: flex;
   align-items: center;
@@ -5312,12 +5147,14 @@ ul.jqphone-flags-list,
   box-shadow: 0 5px 18px rgba(38, 25, 48, .045);
   transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
 }
-#recruiters .b-logo-page > .b-logo:hover {
+
+#recruiters .b-logo-page>.b-logo:hover {
   transform: translateY(-4px);
   border-color: rgba(142, 71, 121, .34);
   box-shadow: 0 12px 24px rgba(54, 35, 67, .11);
 }
-#recruiters .b-logo-page > .b-logo img {
+
+#recruiters .b-logo-page>.b-logo img {
   display: block;
   width: auto;
   height: auto;
@@ -5326,25 +5163,46 @@ ul.jqphone-flags-list,
   object-fit: contain;
   transition: transform .25s ease;
 }
-#recruiters .b-logo-page > .b-logo:hover img { transform: scale(1.045); }
-#recruiters .b-logo-page > .b-logo[hidden] { display: none; }
-#recruiters .b-tabs { margin-top: 24px; }
+
+#recruiters .b-logo-page>.b-logo:hover img {
+  transform: scale(1.045);
+}
+
+#recruiters .b-logo-page>.b-logo[hidden] {
+  display: none;
+}
+
+#recruiters .b-tabs {
+  margin-top: 24px;
+}
+
 @media (max-width: 640px) {
-  #recruiters .b-carousel--logos { padding-inline: 0; }
-  #recruiters .b-carousel--logos .b-car-btn { display: none !important; }
+  #recruiters .b-carousel--logos {
+    padding-inline: 0;
+  }
+
+  #recruiters .b-carousel--logos .b-car-btn {
+    display: none !important;
+  }
+
   #recruiters .b-logo-page {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-rows: repeat(2, minmax(92px, auto));
     gap: 9px;
     padding: 2px;
   }
-  #recruiters .b-logo-page > .b-logo {
+
+  #recruiters .b-logo-page>.b-logo {
     min-height: 92px;
     padding: 8px 5px;
     border-radius: 11px;
   }
-  #recruiters .b-logo-page > .b-logo img { max-height: 48px; }
+
+  #recruiters .b-logo-page>.b-logo img {
+    max-height: 48px;
+  }
 }
+
 /* Keep the floating Apply Now CTA visible and compact on mobile too. */
 @media (max-width: 640px) {
   .b-float {
@@ -5356,7 +5214,12 @@ ul.jqphone-flags-list,
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #recruiters #bLogos { scroll-behavior: auto; }
-  #recruiters .b-logo-page > .b-logo,
-  #recruiters .b-logo-page > .b-logo img { transition: none; }
+  #recruiters #bLogos {
+    scroll-behavior: auto;
+  }
+
+  #recruiters .b-logo-page>.b-logo,
+  #recruiters .b-logo-page>.b-logo img {
+    transition: none;
+  }
 }
