@@ -1296,10 +1296,14 @@
     padding: 20px 0;
   }
 
+  #rankings .b-tag {
+    margin-bottom: 0;
+  }
+
   .b-ranks--compact .b-rankc {
-    min-height: 108px;
-    padding: 12px 14px;
-    gap: 5px;
+    min-height: 70px;
+    padding: 0;
+    gap: 20px;
   }
 
   .b-rankc--aacsb .b-rank-logo {
