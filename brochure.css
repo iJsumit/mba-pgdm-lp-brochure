@@ -5103,3 +5103,18 @@ ul.jqphone-flags-list,
     transition: none;
   }
 }
+
+/* Center the final 6 cards in the desktop grid */
+@media (min-width: 1101px) {
+  #global .b-global-track {
+    grid-template-columns: repeat(14, minmax(0, 1fr));
+  }
+
+  #global .b-global-card {
+    grid-column: span 2;
+  }
+
+  #global .b-global-card:nth-child(15) {
+    grid-column: 2 / span 2;
+  }
+}
