@@ -2748,7 +2748,7 @@ ul.jqphone-flags-list,
   justify-content: flex-start;
   gap: 5px;
   width: 100%;
-  margin: 0 0 28px;
+  margin: 0 0 10px;
   padding: 4px;
   overflow-x: auto;
   overflow-y: hidden;
@@ -5053,7 +5053,7 @@ ul.jqphone-flags-list,
 }
 
 #recruiters .b-tabs {
-  margin-top: 24px;
+  margin-top: 10px;
 }
 
 @media (max-width: 640px) {
