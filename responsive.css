@@ -1429,8 +1429,7 @@
 
 @media (max-width: 1100px) {
   #global .b-global-track {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 12px;
+    --global-gap: 12px;
   }
 
   #global .b-global-card {
@@ -1440,8 +1439,7 @@
 
 @media (max-width: 640px) {
   #global .b-global-track {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 9px;
+    --global-gap: 8px;
   }
 
   #global .b-global-card {
