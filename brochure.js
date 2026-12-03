@@ -379,6 +379,10 @@
       function buildGlobalPages() {
         globalPages.forEach(function (page) { page.remove(); });
         globalPages = [];
+        // The source cards are templates only; render only the complete page clones.
+        globalSourceCards.forEach(function (card) {
+          if (card.parentNode === globalTrack) card.remove();
+        });
         var perPage = globalPageSize();
         var pageCount = Math.ceil(globalSourceCards.length / perPage);
 
