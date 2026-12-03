@@ -5269,12 +5269,12 @@ ul.jqphone-flags-list,
 
 
 
-/* Global partners carousel: keep the exact 7 × 2 grid at every breakpoint. */
+/* Global partners carousel: 3 columns × 2 rows on mobile; desktop remains 7 × 2. */
 @media (max-width: 640px) {
   #global .b-global-carousel { padding-inline: 0; }
   #global .b-global-carousel .b-car-btn { display: none !important; }
   #global .b-logo-page {
-    grid-template-columns: repeat(7, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     grid-template-rows: repeat(2, minmax(92px, auto));
     gap: 6px;
     padding: 2px;
