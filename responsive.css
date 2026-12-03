@@ -78,7 +78,6 @@
   }
 
   .b-usps {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .b-alum-grid {
@@ -90,7 +89,6 @@
   }
 
   .b-board-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   .b-contacts {
@@ -1469,11 +1467,6 @@
     letter-spacing: .25px;
   }
 
-  /* Center the final two cards as a pair in the last grid row. */
-  #global .b-global-card:nth-last-child(-n + 2) {
-    position: relative;
-    left: calc((100% + 9px) / 2);
-  }
 }
 
 @media (hover: none) {
