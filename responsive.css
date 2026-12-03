@@ -19,7 +19,7 @@
 @media (max-width:640px) {
 
   .b-bigstats--light {
-    background: rgba(0, 0, 0, 0.45);
+    background: rgba(0, 0, 0, 0.5);
     padding: 8px;
     border-radius: 10px;
     margin-top: 15px;
@@ -31,11 +31,11 @@
 
   .b-bigstats li {
     font-size: 13px;
-    padding-right: 8px;
+    padding: 0 8px;
   }
 
   .b-bigstats li+li {
-    padding-left: 10px;
+    /* padding-left: 10px; */
   }
 
   .b-bigstats strong {
