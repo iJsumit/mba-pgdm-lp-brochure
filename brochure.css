@@ -2142,7 +2142,7 @@ ul.jqphone-flags-list,
 
 
 /* =========== revised option 3 (content-document sections) =========== */
-.b-schol-strip {
+/* .b-schol-strip {
   background: linear-gradient(90deg, #f6dcc0, #cfe6f3);
   padding: 18px 0;
   text-align: center;
@@ -2161,7 +2161,216 @@ ul.jqphone-flags-list,
 
 .b-schol-strip span {
   font-size: 14px;
+} */
+
+
+/* ===== Scholarship strip with AACSB and NIRF recognition ===== */
+
+
+.b-schol-strip {
+  background: linear-gradient(90deg, #f6dcc0, #cfe6f3);
+  padding: 16px 0;
 }
+
+.b-schol-strip__content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.b-schol-logos {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  flex: 0 0 auto;
+}
+
+.b-schol-aacsb {
+  display: block;
+  width: 165px;
+  max-height: 60px;
+  object-fit: contain;
+}
+
+.b-schol-nirf {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.b-schol-nirf img {
+  width: 65px;
+  height: 55px;
+  object-fit: contain;
+}
+
+.b-schol-nirf strong {
+  font-size: 30px;
+  font-weight: 800;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.b-schol-nirf sup {
+  font-size: 13px;
+}
+
+.b-schol-text {
+  flex: 1;
+  text-align: center;
+}
+
+.b-schol-text b {
+  display: block;
+  font-size: clamp(20px, 2.2vw, 28px);
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.b-schol-text span {
+  display: block;
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--text);
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .b-schol-strip__content {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .b-schol-logos {
+    width: 100%;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .b-schol-aacsb {
+    width: 125px;
+  }
+
+  .b-schol-nirf img {
+    width: 48px;
+    height: 42px;
+  }
+
+  .b-schol-nirf strong {
+    font-size: 24px;
+  }
+
+  .b-schol-text {
+    width: 100%;
+  }
+
+  .b-schol-text b {
+    font-size: 19px;
+  }
+
+  .b-schol-text span {
+    font-size: 11px;
+  }
+}
+
+
+.b-schol-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.b-schol-aacsb img {
+  display: block;
+  width: 130px;
+  max-height: 55px;
+  object-fit: contain;
+}
+
+.b-schol-nirf {
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.b-schol-nirf img {
+  display: block;
+  width: 65px;
+  height: 55px;
+  object-fit: contain;
+}
+
+.b-schol-nirf strong {
+  color: var(--ink);
+  font-size: 30px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.b-schol-nirf sup {
+  font-size: 13px;
+}
+
+.b-schol-amount {
+  flex: 1;
+  text-align: right;
+}
+
+.b-schol-amount p {
+  margin: 0;
+  color: var(--ink);
+}
+
+.b-schol-amount b {
+  display: block;
+  font-size: clamp(18px, 2vw, 25px);
+  font-weight: 800;
+}
+
+.b-schol-amount span {
+  font-size: 12px;
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .b-schol-strip {
+    padding: 14px 0;
+  }
+
+  .b-schol-strip__content {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px 22px;
+  }
+
+  .b-schol-aacsb img {
+    width: 105px;
+  }
+
+  .b-schol-nirf img {
+    width: 48px;
+    height: 42px;
+  }
+
+  .b-schol-nirf strong {
+    font-size: 24px;
+  }
+
+  .b-schol-amount {
+    flex: 0 0 100%;
+    text-align: center;
+  }
+
+  .b-schol-amount b {
+    font-size: 19px;
+  }
+
+  .b-schol-amount span {
+    font-size: 11px;
+  }
+}
+
 
 .b-uspcs {
   display: grid;
@@ -2807,14 +3016,12 @@ ul.jqphone-flags-list,
   border-color: #c8b4d3;
   background: #fbf7fc;
   transform: translateY(-1px);
-  box-shadow: 0 5px 12px rgba(73, 48, 88, .08);
 }
 
 #recruiters .b-tab.is-active {
   color: #fff;
   border-color: transparent;
   background: linear-gradient(105deg, #b8365f 0%, #8a4779 52%, #6b4a8c 100%);
-  box-shadow: 0 6px 16px rgba(107, 74, 140, .24);
 }
 
 #recruiters .b-tab:focus-visible {
