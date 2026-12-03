@@ -332,7 +332,7 @@
     });
   });
 
-  // ---- Global partners: responsive two-row paginated carousel (same pattern as recruiters, without tabs) ----
+  // ---- Global partners: responsive two-row, seven-column paginated carousel ----
   var globalRoot = document.getElementById('global');
   if (globalRoot) {
     var globalTrack = globalRoot.querySelector('.b-global-track');
@@ -347,9 +347,7 @@
       var globalPaused = false;
       var globalResizeTimer = null;
 
-      function globalPageSize() {
-        return window.matchMedia('(max-width: 640px)').matches ? 4 : 14;
-      }
+      function globalPageSize() { return 14; }
       function syncGlobalArrows() {
         var hasMultiple = globalPages.length > 1;
         if (globalPrev) globalPrev.disabled = !hasMultiple || globalPageIndex <= 0;
@@ -382,13 +380,19 @@
         globalPages.forEach(function (page) { page.remove(); });
         globalPages = [];
         var perPage = globalPageSize();
-        for (var offset = 0; offset < globalSourceCards.length; offset += perPage) {
+        var pageCount = Math.ceil(globalSourceCards.length / perPage);
+
+        // Fill every page to exactly 14 cards. The final page continues from
+        // the beginning of the source list instead of leaving empty slots.
+        for (var pageIndex = 0; pageIndex < pageCount; pageIndex++) {
           var page = document.createElement('div');
           page.className = 'b-logo-page';
-          globalSourceCards.slice(offset, offset + perPage).forEach(function (card) {
+          for (var slot = 0; slot < perPage; slot++) {
+            var sourceIndex = (pageIndex * perPage + slot) % globalSourceCards.length;
+            var card = globalSourceCards[sourceIndex].cloneNode(true);
             card.hidden = false;
             page.appendChild(card);
-          });
+          }
           globalTrack.appendChild(page);
           globalPages.push(page);
         }
@@ -415,12 +419,12 @@
           syncGlobalArrows();
         });
       }, { passive: true });
-      ['mouseenter', 'focusin', 'touchstart'].forEach(function (name) {
-        globalCarousel.addEventListener(name, function () { globalPaused = true; }, { passive: true });
-      });
-      ['mouseleave', 'focusout', 'touchend'].forEach(function (name) {
-        globalCarousel.addEventListener(name, function () { globalPaused = false; }, { passive: true });
-      });
+      globalCarousel.addEventListener('mouseenter', function () { globalPaused = true; });
+      globalCarousel.addEventListener('mouseleave', function () { globalPaused = false; });
+      globalCarousel.addEventListener('focusin', function () { globalPaused = true; });
+      globalCarousel.addEventListener('focusout', function () { globalPaused = false; });
+      globalCarousel.addEventListener('touchstart', function () { globalPaused = true; }, { passive: true });
+      globalCarousel.addEventListener('touchend', function () { globalPaused = false; }, { passive: true });
       window.addEventListener('resize', function () {
         window.clearTimeout(globalResizeTimer);
         globalResizeTimer = window.setTimeout(buildGlobalPages, 180);
