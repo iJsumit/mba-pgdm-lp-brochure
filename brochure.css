@@ -4751,52 +4751,40 @@ ul.jqphone-flags-list,
   display: block;
 }
 
-#global .b-global-track {
-  --global-gap: 14px;
-  --global-card-width: 120px;
+#global .b-global-carousel {
   position: relative;
-  display: block;
   box-sizing: border-box;
   width: 100%;
-  padding: 2px;
-  overflow: hidden;
-}
-#global .b-global-marquee {
-  display: flex;
-  align-items: stretch;
-  width: max-content;
-  will-change: transform;
-  animation: globalPartnersLoop 72s linear infinite;
-}
-#global .b-global-set {
-  display: grid;
-  flex: 0 0 auto;
-  grid-auto-flow: column;
-  grid-auto-columns: var(--global-card-width);
-  grid-template-rows: repeat(2, minmax(116px, auto));
-  align-content: start;
-  gap: var(--global-gap);
-  margin-right: var(--global-gap);
-}
-#global .b-global-set .b-global-card {
-  box-sizing: border-box;
-  width: var(--global-card-width);
-  min-width: 0;
-  min-height: 116px;
-}
-@keyframes globalPartnersLoop {
-  to { transform: translate3d(-50%, 0, 0); }
-}
-#global .b-global-carousel {
-  padding-inline: 0;
+  padding-inline: 48px;
 }
 #global .b-global-carousel .b-car-btn {
-  display: none !important;
+  display: grid !important;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
 }
-#global .b-global-carousel:hover .b-global-marquee,
-#global .b-global-carousel:focus-within .b-global-marquee {
-  animation-play-state: paused;
+#global .b-global-carousel .b-car-prev { left: 4px; }
+#global .b-global-carousel .b-car-next { right: 4px; }
+
+#global .b-global-track {
+  box-sizing: border-box;
+  display: flex;
+  flex-flow: row nowrap;
+  align-items: stretch;
+  gap: 0;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
 }
+#global .b-global-track::-webkit-scrollbar { display: none; }
 
 #global .b-global-card {
   min-width: 0;
@@ -5269,10 +5257,6 @@ ul.jqphone-flags-list,
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #global .b-global-marquee {
-    animation: none;
-    transform: none;
-  }
   #recruiters #bLogos {
     scroll-behavior: auto;
   }
@@ -5283,3 +5267,29 @@ ul.jqphone-flags-list,
   }
 }
 
+
+
+/* Global partners carousel: keep the exact 7 × 2 grid at every breakpoint. */
+@media (max-width: 640px) {
+  #global .b-global-carousel { padding-inline: 0; }
+  #global .b-global-carousel .b-car-btn { display: none !important; }
+  #global .b-logo-page {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(92px, auto));
+    gap: 6px;
+    padding: 2px;
+  }
+  #global .b-logo-page>.b-global-card {
+    min-height: 92px;
+    padding: 6px 3px;
+    border-radius: 9px;
+  }
+}
+@media (max-width: 360px) {
+  #global .b-logo-page { gap: 5px; }
+  #global .b-logo-page>.b-global-card {
+    min-height: 86px;
+    padding-inline: 2px;
+  }
+  #global .b-global-card .b-global-country { font-size: 7px; }
+}
