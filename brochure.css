@@ -5089,29 +5089,29 @@ ul.jqphone-flags-list,
 
 
 /* ===== Recruiter carousel: clean responsive 2-row layout ===== */
-#recruiters .b-carousel--logos {
+:is(#recruiters, #global) .b-carousel--logos {
   position: relative;
   box-sizing: border-box;
   width: 100%;
   padding-inline: 48px;
 }
 
-#recruiters .b-carousel--logos .b-car-btn {
+:is(#recruiters, #global) .b-carousel--logos .b-car-btn {
   display: grid !important;
   top: 50%;
   transform: translateY(-50%);
   z-index: 2;
 }
 
-#recruiters .b-carousel--logos .b-car-prev {
+:is(#recruiters, #global) .b-carousel--logos .b-car-prev {
   left: 4px;
 }
 
-#recruiters .b-carousel--logos .b-car-next {
+:is(#recruiters, #global) .b-carousel--logos .b-car-next {
   right: 4px;
 }
 
-#recruiters #bLogos {
+:is(:is(#recruiters #bLogos, #global .b-global-track), #global .b-global-track) {
   box-sizing: border-box;
   display: flex;
   flex-flow: row nowrap;
@@ -5130,11 +5130,11 @@ ul.jqphone-flags-list,
   scrollbar-width: none;
 }
 
-#recruiters #bLogos::-webkit-scrollbar {
+:is(:is(#recruiters #bLogos, #global .b-global-track), #global .b-global-track)::-webkit-scrollbar {
   display: none;
 }
 
-#recruiters .b-logo-page {
+:is(#recruiters, #global) .b-logo-page {
   box-sizing: border-box;
   display: grid;
   flex: 0 0 100%;
@@ -5150,7 +5150,7 @@ ul.jqphone-flags-list,
   scroll-snap-stop: always;
 }
 
-#recruiters .b-logo-page>.b-logo {
+:is(#recruiters, #global) .b-logo-page>:is(.b-logo, .b-global-card) {
   box-sizing: border-box;
   display: flex;
   align-items: center;
@@ -5167,13 +5167,13 @@ ul.jqphone-flags-list,
   transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
 }
 
-#recruiters .b-logo-page>.b-logo:hover {
+:is(#recruiters, #global) .b-logo-page>:is(.b-logo, .b-global-card):hover {
   transform: translateY(-4px);
   border-color: rgba(142, 71, 121, .34);
   box-shadow: 0 12px 24px rgba(54, 35, 67, .11);
 }
 
-#recruiters .b-logo-page>.b-logo img {
+:is(#recruiters, #global) .b-logo-page>:is(.b-logo, .b-global-card) img {
   display: block;
   width: auto;
   height: auto;
@@ -5183,11 +5183,11 @@ ul.jqphone-flags-list,
   transition: transform .25s ease;
 }
 
-#recruiters .b-logo-page>.b-logo:hover img {
+:is(#recruiters, #global) .b-logo-page>:is(.b-logo, .b-global-card):hover img {
   transform: scale(1.045);
 }
 
-#recruiters .b-logo-page>.b-logo[hidden] {
+:is(#recruiters, #global) .b-logo-page>:is(.b-logo, .b-global-card)[hidden] {
   display: none;
 }
 
@@ -5196,28 +5196,28 @@ ul.jqphone-flags-list,
 }
 
 @media (max-width: 640px) {
-  #recruiters .b-carousel--logos {
+  :is(#recruiters, #global) .b-carousel--logos {
     padding-inline: 0;
   }
 
-  #recruiters .b-carousel--logos .b-car-btn {
+  :is(#recruiters, #global) .b-carousel--logos .b-car-btn {
     display: none !important;
   }
 
-  #recruiters .b-logo-page {
+  :is(#recruiters, #global) .b-logo-page {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-rows: repeat(2, minmax(92px, auto));
     gap: 9px;
     padding: 2px;
   }
 
-  #recruiters .b-logo-page>.b-logo {
+  :is(#recruiters, #global) .b-logo-page>:is(.b-logo, .b-global-card) {
     min-height: 92px;
     padding: 8px 5px;
     border-radius: 11px;
   }
 
-  #recruiters .b-logo-page>.b-logo img {
+  :is(#recruiters, #global) .b-logo-page>:is(.b-logo, .b-global-card) img {
     max-height: 48px;
   }
 }
@@ -5233,27 +5233,13 @@ ul.jqphone-flags-list,
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #recruiters #bLogos {
+  :is(:is(#recruiters #bLogos, #global .b-global-track), #global .b-global-track) {
     scroll-behavior: auto;
   }
 
-  #recruiters .b-logo-page>.b-logo,
-  #recruiters .b-logo-page>.b-logo img {
+  :is(#recruiters, #global) .b-logo-page>:is(.b-logo, .b-global-card),
+  :is(#recruiters, #global) .b-logo-page>:is(.b-logo, .b-global-card) img {
     transition: none;
   }
 }
 
-/* Center the final 6 cards in the desktop grid */
-@media (min-width: 1101px) {
-  #global .b-global-track {
-    grid-template-columns: repeat(14, minmax(0, 1fr));
-  }
-
-  #global .b-global-card {
-    grid-column: span 2;
-  }
-
-  #global .b-global-card:nth-child(15) {
-    grid-column: 2 / span 2;
-  }
-}
