@@ -1763,7 +1763,7 @@
 #global .b-global-column {
   display: grid;
   grid-template-rows: repeat(2, minmax(108px, auto));
-  grid-template-columns: var(--global-column-width, 14.2857vw);
+  grid-template-columns: minmax(0, 1fr);
   flex: 0 0 var(--global-column-width, 14.2857vw);
   gap: 14px;
   padding-right: 14px;
