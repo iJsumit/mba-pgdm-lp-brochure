@@ -34,10 +34,6 @@
     padding: 0 8px;
   }
 
-  .b-bigstats li+li {
-    /* padding-left: 10px; */
-  }
-
   .b-bigstats strong {
     font-size: 26px;
   }
@@ -85,8 +81,6 @@
     font-size: 13px;
   }
 
-  .b-usps {}
-
   .b-alum-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -94,8 +88,6 @@
   .b-progress ol {
     grid-template-columns: repeat(3, 1fr);
   }
-
-  .b-board-grid {}
 
   .b-contacts {
     grid-template-columns: repeat(3, minmax(0, 1fr));
