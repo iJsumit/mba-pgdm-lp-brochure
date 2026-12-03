@@ -332,75 +332,104 @@
     });
   });
 
-  // ---- Global partners: seamless two-row, seven-column infinite marquee ----
+  // ---- Global partners: responsive two-row paginated carousel (same pattern as recruiters, without tabs) ----
   var globalRoot = document.getElementById('global');
   if (globalRoot) {
     var globalTrack = globalRoot.querySelector('.b-global-track');
     var globalCarousel = globalRoot.querySelector('.b-global-carousel');
+    var globalPrev = globalCarousel && globalCarousel.querySelector('.b-car-prev');
+    var globalNext = globalCarousel && globalCarousel.querySelector('.b-car-next');
     if (globalTrack && globalCarousel) {
-      var globalSourceCards = Array.from(globalTrack.querySelectorAll('.b-global-card'));
-      if (globalSourceCards.length) {
-        // Keep an even number of items and always enough cards to fill 2 × 7 slots.
-        var globalItems = [];
-        var globalItemCount = Math.max(14, Math.ceil(globalSourceCards.length / 2) * 2);
-        for (var globalIndex = 0; globalIndex < globalItemCount; globalIndex++) {
-          globalItems.push(globalSourceCards[globalIndex % globalSourceCards.length]);
-        }
+      var globalSourceCards = Array.prototype.slice.call(globalTrack.querySelectorAll('.b-global-card'));
+      var globalPages = [];
+      var globalPageIndex = 0;
+      var globalTimer = null;
+      var globalPaused = false;
+      var globalResizeTimer = null;
 
-        var globalMarquee = document.createElement('div');
-        globalMarquee.className = 'b-global-marquee';
-
-        function createGlobalSet(isClone) {
-          var set = document.createElement('div');
-          set.className = 'b-global-set';
-          if (isClone) set.setAttribute('aria-hidden', 'true');
-          globalItems.forEach(function (sourceCard) {
-            var card = sourceCard.cloneNode(true);
-            card.hidden = false;
-            if (isClone) {
-              card.setAttribute('aria-hidden', 'true');
-              card.querySelectorAll('img').forEach(function (img) {
-                img.setAttribute('alt', '');
-                img.setAttribute('loading', 'eager');
-              });
-            }
-            set.appendChild(card);
-          });
-          return set;
-        }
-
-        globalMarquee.appendChild(createGlobalSet(false));
-        globalMarquee.appendChild(createGlobalSet(true));
-        globalTrack.innerHTML = '';
-        globalTrack.appendChild(globalMarquee);
-
-        function sizeGlobalMarquee() {
-          var styles = window.getComputedStyle(globalTrack);
-          var gap = parseFloat(styles.getPropertyValue('--global-gap')) || 14;
-          var padding = (parseFloat(styles.paddingLeft) || 0) + (parseFloat(styles.paddingRight) || 0);
-          var available = Math.max(0, globalTrack.clientWidth - padding);
-          var cardWidth = Math.max(1, (available - gap * 6) / 7);
-          globalTrack.style.setProperty('--global-card-width', cardWidth + 'px');
-        }
-
-        sizeGlobalMarquee();
-        if ('ResizeObserver' in window) {
-          new ResizeObserver(sizeGlobalMarquee).observe(globalTrack);
-        } else {
-          window.addEventListener('resize', sizeGlobalMarquee);
-        }
-
-        function setGlobalMotionPaused(paused) {
-          globalMarquee.style.animationPlayState = paused || document.hidden ? 'paused' : 'running';
-        }
-        globalCarousel.addEventListener('mouseenter', function () { setGlobalMotionPaused(true); });
-        globalCarousel.addEventListener('mouseleave', function () { setGlobalMotionPaused(false); });
-        globalCarousel.addEventListener('focusin', function () { setGlobalMotionPaused(true); });
-        globalCarousel.addEventListener('focusout', function () { setGlobalMotionPaused(false); });
-        globalCarousel.addEventListener('touchstart', function () { setGlobalMotionPaused(true); }, { passive: true });
-        globalCarousel.addEventListener('touchend', function () { setGlobalMotionPaused(false); }, { passive: true });
-        document.addEventListener('visibilitychange', function () { setGlobalMotionPaused(false); });
+      function globalPageSize() {
+        return window.matchMedia('(max-width: 640px)').matches ? 4 : 14;
       }
+      function syncGlobalArrows() {
+        var hasMultiple = globalPages.length > 1;
+        if (globalPrev) globalPrev.disabled = !hasMultiple || globalPageIndex <= 0;
+        if (globalNext) globalNext.disabled = !hasMultiple || globalPageIndex >= globalPages.length - 1;
+      }
+      function goToGlobalPage(index, smooth) {
+        if (!globalPages.length) return;
+        globalPageIndex = Math.max(0, Math.min(index, globalPages.length - 1));
+        var targetPage = globalPages[globalPageIndex];
+        if (targetPage) {
+          var left = targetPage.getBoundingClientRect().left - globalTrack.getBoundingClientRect().left + globalTrack.scrollLeft;
+          globalTrack.scrollTo({ left: left, behavior: smooth ? 'smooth' : 'auto' });
+        }
+        syncGlobalArrows();
+      }
+      function stopGlobalAutoplay() {
+        if (globalTimer) window.clearInterval(globalTimer);
+        globalTimer = null;
+      }
+      function startGlobalAutoplay() {
+        stopGlobalAutoplay();
+        if (globalPages.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        globalTimer = window.setInterval(function () {
+          if (globalPaused || document.hidden) return;
+          var nextIndex = globalPageIndex >= globalPages.length - 1 ? 0 : globalPageIndex + 1;
+          goToGlobalPage(nextIndex, true);
+        }, 3800);
+      }
+      function buildGlobalPages() {
+        globalPages.forEach(function (page) { page.remove(); });
+        globalPages = [];
+        var perPage = globalPageSize();
+        for (var offset = 0; offset < globalSourceCards.length; offset += perPage) {
+          var page = document.createElement('div');
+          page.className = 'b-logo-page';
+          globalSourceCards.slice(offset, offset + perPage).forEach(function (card) {
+            card.hidden = false;
+            page.appendChild(card);
+          });
+          globalTrack.appendChild(page);
+          globalPages.push(page);
+        }
+        globalPageIndex = 0;
+        globalTrack.scrollLeft = 0;
+        syncGlobalArrows();
+        startGlobalAutoplay();
+      }
+      if (globalPrev) globalPrev.addEventListener('click', function () {
+        goToGlobalPage(globalPageIndex - 1, true);
+        startGlobalAutoplay();
+      });
+      if (globalNext) globalNext.addEventListener('click', function () {
+        goToGlobalPage(globalPageIndex + 1, true);
+        startGlobalAutoplay();
+      });
+      globalTrack.addEventListener('scroll', function () {
+        window.requestAnimationFrame(function () {
+          if (!globalTrack.clientWidth || !globalPages.length) return;
+          globalPageIndex = Math.max(0, Math.min(
+            Math.round(globalTrack.scrollLeft / globalTrack.clientWidth),
+            globalPages.length - 1
+          ));
+          syncGlobalArrows();
+        });
+      }, { passive: true });
+      ['mouseenter', 'focusin', 'touchstart'].forEach(function (name) {
+        globalCarousel.addEventListener(name, function () { globalPaused = true; }, { passive: true });
+      });
+      ['mouseleave', 'focusout', 'touchend'].forEach(function (name) {
+        globalCarousel.addEventListener(name, function () { globalPaused = false; }, { passive: true });
+      });
+      window.addEventListener('resize', function () {
+        window.clearTimeout(globalResizeTimer);
+        globalResizeTimer = window.setTimeout(buildGlobalPages, 180);
+      });
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) stopGlobalAutoplay();
+        else startGlobalAutoplay();
+      });
+      buildGlobalPages();
     }
   }
   // ---- sticky Download Brochure: reveal only after the complete hero leaves view ----
