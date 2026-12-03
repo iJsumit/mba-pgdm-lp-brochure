@@ -17,6 +17,14 @@
 }
 
 @media (max-width:640px) {
+
+  .b-bigstats--light {
+    background: rgba(0, 0, 0, 0.45);
+    padding: 8px;
+    border-radius: 10px;
+    margin-top: 15px;
+  }
+
   .b-uspcs {
     grid-template-columns: 1fr;
   }
@@ -64,8 +72,8 @@
   }
 
   .b-center {
-  margin-top: 15px;
-}
+    margin-top: 15px;
+  }
 }
 
 @media (max-width:1200px) {
@@ -77,8 +85,7 @@
     font-size: 13px;
   }
 
-  .b-usps {
-  }
+  .b-usps {}
 
   .b-alum-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -88,8 +95,7 @@
     grid-template-columns: repeat(3, 1fr);
   }
 
-  .b-board-grid {
-  }
+  .b-board-grid {}
 
   .b-contacts {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1731,4 +1737,3 @@
     overflow-wrap: normal;
   }
 }
-
