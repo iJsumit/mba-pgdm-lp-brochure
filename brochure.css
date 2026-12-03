@@ -318,7 +318,7 @@ h3.b-tag {
   position: relative;
   color: #fff;
   padding: 47px 0 64px;
-  background: #141212 url("images/v3/hero-desktop.webp") 12% 32% / cover no-repeat;
+  background: #141212 url("images/hero-desktop.webp") 12% 32% / cover no-repeat;
 }
 
 .b-hero::before {
@@ -4757,14 +4757,21 @@ ul.jqphone-flags-list,
   width: 100%;
   padding-inline: 48px;
 }
+
 #global .b-global-carousel .b-car-btn {
   display: grid !important;
   top: 50%;
   transform: translateY(-50%);
   z-index: 2;
 }
-#global .b-global-carousel .b-car-prev { left: 4px; }
-#global .b-global-carousel .b-car-next { right: 4px; }
+
+#global .b-global-carousel .b-car-prev {
+  left: 4px;
+}
+
+#global .b-global-carousel .b-car-next {
+  right: 4px;
+}
 
 #global .b-global-track {
   box-sizing: border-box;
@@ -4784,7 +4791,10 @@ ul.jqphone-flags-list,
   overscroll-behavior-x: contain;
   scrollbar-width: none;
 }
-#global .b-global-track::-webkit-scrollbar { display: none; }
+
+#global .b-global-track::-webkit-scrollbar {
+  display: none;
+}
 
 #global .b-global-card {
   min-width: 0;
@@ -5271,25 +5281,39 @@ ul.jqphone-flags-list,
 
 /* Global partners carousel: 3 columns × 2 rows on mobile; desktop remains 7 × 2. */
 @media (max-width: 640px) {
-  #global .b-global-carousel { padding-inline: 0; }
-  #global .b-global-carousel .b-car-btn { display: none !important; }
+  #global .b-global-carousel {
+    padding-inline: 0;
+  }
+
+  #global .b-global-carousel .b-car-btn {
+    display: none !important;
+  }
+
   #global .b-logo-page {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     grid-template-rows: repeat(2, minmax(92px, auto));
     gap: 6px;
     padding: 2px;
   }
+
   #global .b-logo-page>.b-global-card {
     min-height: 92px;
     padding: 6px 3px;
     border-radius: 9px;
   }
 }
+
 @media (max-width: 360px) {
-  #global .b-logo-page { gap: 5px; }
+  #global .b-logo-page {
+    gap: 5px;
+  }
+
   #global .b-logo-page>.b-global-card {
     min-height: 86px;
     padding-inline: 2px;
   }
-  #global .b-global-card .b-global-country { font-size: 7px; }
+
+  #global .b-global-card .b-global-country {
+    font-size: 7px;
+  }
 }

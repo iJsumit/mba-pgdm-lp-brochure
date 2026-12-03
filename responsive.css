@@ -191,7 +191,7 @@
     max-width: none;
     margin: 0 -22px;
     padding: 300px 22px 30px;
-    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, .85) 62%), url("images/v3/hero-mobile.webp") 70% 0 / cover no-repeat;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, .85) 62%), url("images/hero-mobile.webp") 70% 0 / cover no-repeat;
   }
 
   .b-hero-form {
