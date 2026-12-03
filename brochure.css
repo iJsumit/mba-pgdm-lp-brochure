@@ -4752,13 +4752,50 @@ ul.jqphone-flags-list,
 }
 
 #global .b-global-track {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 14px;
+  --global-gap: 14px;
+  --global-card-width: 120px;
+  position: relative;
+  display: block;
+  box-sizing: border-box;
   width: 100%;
-  transform: none !important;
-  transition: none;
-  will-change: auto;
+  padding: 2px;
+  overflow: hidden;
+}
+#global .b-global-marquee {
+  display: flex;
+  align-items: stretch;
+  width: max-content;
+  will-change: transform;
+  animation: globalPartnersLoop 72s linear infinite;
+}
+#global .b-global-set {
+  display: grid;
+  flex: 0 0 auto;
+  grid-auto-flow: column;
+  grid-auto-columns: var(--global-card-width);
+  grid-template-rows: repeat(2, minmax(116px, auto));
+  align-content: start;
+  gap: var(--global-gap);
+  margin-right: var(--global-gap);
+}
+#global .b-global-set .b-global-card {
+  box-sizing: border-box;
+  width: var(--global-card-width);
+  min-width: 0;
+  min-height: 116px;
+}
+@keyframes globalPartnersLoop {
+  to { transform: translate3d(-50%, 0, 0); }
+}
+#global .b-global-carousel {
+  padding-inline: 0;
+}
+#global .b-global-carousel .b-car-btn {
+  display: none !important;
+}
+#global .b-global-carousel:hover .b-global-marquee,
+#global .b-global-carousel:focus-within .b-global-marquee {
+  animation-play-state: paused;
 }
 
 #global .b-global-card {
@@ -5044,8 +5081,7 @@ ul.jqphone-flags-list,
   }
 
   #global .b-global-track {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 9px;
+    --global-gap: 8px;
   }
 
   #global .b-global-card {
@@ -5074,7 +5110,7 @@ ul.jqphone-flags-list,
 
 @media (max-width: 360px) {
   #global .b-global-track {
-    gap: 7px;
+    --global-gap: 6px;
   }
 
   #global .b-global-card {
@@ -5089,14 +5125,14 @@ ul.jqphone-flags-list,
 
 
 /* ===== Recruiter carousel: clean responsive 2-row layout ===== */
-:is(#recruiters, #global) .b-carousel--logos {
+#recruiters .b-carousel--logos {
   position: relative;
   box-sizing: border-box;
   width: 100%;
   padding-inline: 48px;
 }
 
-:is(#recruiters, #global) .b-carousel--logos .b-car-btn {
+#recruiters .b-carousel--logos .b-car-btn {
   display: grid !important;
   top: 50%;
   transform: translateY(-50%);
@@ -5111,7 +5147,7 @@ ul.jqphone-flags-list,
   right: 4px;
 }
 
-:is(#recruiters #bLogos, #global .b-global-track) {
+#recruiters #bLogos {
   box-sizing: border-box;
   display: flex;
   flex-flow: row nowrap;
@@ -5130,7 +5166,7 @@ ul.jqphone-flags-list,
   scrollbar-width: none;
 }
 
-:is(:is(#recruiters #bLogos, #global .b-global-track), #global .b-global-track)::-webkit-scrollbar {
+#recruiters #bLogos::-webkit-scrollbar {
   display: none;
 }
 
@@ -5233,7 +5269,11 @@ ul.jqphone-flags-list,
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :is(:is(#recruiters #bLogos, #global .b-global-track), #global .b-global-track) {
+  #global .b-global-marquee {
+    animation: none;
+    transform: none;
+  }
+  #recruiters #bLogos {
     scroll-behavior: auto;
   }
 
