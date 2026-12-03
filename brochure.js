@@ -332,63 +332,85 @@
     });
   });
 
-  // ---- Global Exposure partner logo carousel ----
+  // ---- Global Exposure: 2-row, 7-column infinite auto carousel ----
   var globalRoot = document.getElementById('global');
   if (globalRoot) {
     var globalViewport = globalRoot.querySelector('.b-global-viewport');
     var globalTrack = globalRoot.querySelector('.b-global-track');
-    var globalPrev = globalRoot.querySelector('.b-global-prev');
-    var globalNext = globalRoot.querySelector('.b-global-next');
-    var globalCards = globalTrack ? Array.from(globalTrack.querySelectorAll('.b-global-card')) : [];
-    var globalIndex = 0, globalTimer = null, globalPaused = false;
-    var globalDelay = 3600;
-    function globalStep() {
-      if (!globalCards.length) return 0;
-      return globalCards[0].getBoundingClientRect().width + (parseFloat(getComputedStyle(globalTrack).gap) || 0);
-    }
-    function globalMax() {
-      return Math.max(0, Math.round((globalTrack.scrollWidth - globalViewport.clientWidth) / globalStep()));
-    }
-    function globalUpdate(animate) {
-      if (!globalTrack || !globalCards.length) return;
-      globalTrack.style.transition = animate === false ? 'none' : '';
-      globalTrack.style.transform = 'translateX(' + (-globalIndex * globalStep()) + 'px)';
-      if (animate === false) {
-        globalTrack.offsetHeight;
-        globalTrack.style.transition = '';
+    var sourceCards = globalTrack ? Array.from(globalTrack.querySelectorAll('.b-global-card')) : [];
+
+    if (globalViewport && globalTrack && sourceCards.length) {
+      var totalPartners = sourceCards.length;
+      var currentColumn = 0;
+      var moving = false;
+      var globalTimer = null;
+      var slideDelay = 1500;
+      var slideDuration = 550;
+
+      function visibleColumns() {
+        return 7;
       }
-    }
-    function globalStop() { if (globalTimer) window.clearInterval(globalTimer); globalTimer = null; }
-    function globalStart() {
-      globalStop();
-      if (globalMax() < 1 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      globalTimer = window.setInterval(function () {
-        if (globalPaused || document.hidden) return;
-        globalIndex = globalIndex >= globalMax() ? 0 : globalIndex + 1;
-        globalUpdate(true);
-      }, globalDelay);
-    }
-    function globalMove(direction) {
-      globalIndex = direction > 0 ? (globalIndex >= globalMax() ? 0 : globalIndex + 1) : (globalIndex <= 0 ? globalMax() : globalIndex - 1);
-      globalUpdate(true);
-      globalStart();
-    }
-    if (globalViewport && globalTrack && globalCards.length) {
-      if (globalPrev) globalPrev.addEventListener('click', function () { globalMove(-1); });
-      if (globalNext) globalNext.addEventListener('click', function () { globalMove(1); });
-      globalRoot.addEventListener('mouseenter', function () { globalPaused = true; });
-      globalRoot.addEventListener('mouseleave', function () { globalPaused = false; });
-      globalRoot.addEventListener('focusin', function () { globalPaused = true; });
-      globalRoot.addEventListener('focusout', function () { globalPaused = false; });
-      globalViewport.addEventListener('touchstart', function () { globalPaused = true; }, { passive: true });
-      globalViewport.addEventListener('touchend', function () { globalPaused = false; }, { passive: true });
+
+      function columnWidth() {
+        return globalViewport.clientWidth / visibleColumns();
+      }
+
+      function makePartnerColumn(index) {
+        var column = document.createElement('div');
+        column.className = 'b-global-column';
+
+        var topCard = sourceCards[index % totalPartners].cloneNode(true);
+        var bottomCard = sourceCards[(index + 7) % totalPartners].cloneNode(true);
+
+        column.appendChild(topCard);
+        column.appendChild(bottomCard);
+        return column;
+      }
+
+      function buildInitialColumns() {
+        globalTrack.innerHTML = '';
+        for (var i = 0; i < 8; i++) {
+          globalTrack.appendChild(makePartnerColumn(currentColumn + i));
+        }
+        globalTrack.style.setProperty('--global-column-width', columnWidth() + 'px');
+        globalTrack.style.transition = 'none';
+        globalTrack.style.transform = 'translateX(0)';
+      }
+
+      function advancePartners() {
+        if (moving || document.hidden) return;
+        moving = true;
+        globalTrack.style.transition = 'transform ' + slideDuration + 'ms cubic-bezier(.22,.7,.2,1)';
+        globalTrack.style.transform = 'translateX(-' + columnWidth() + 'px)';
+
+        globalTrack.addEventListener('transitionend', function onEnd(event) {
+          if (event.target !== globalTrack || event.propertyName !== 'transform') return;
+          globalTrack.removeEventListener('transitionend', onEnd);
+
+          globalTrack.style.transition = 'none';
+          globalTrack.removeChild(globalTrack.firstElementChild);
+          currentColumn += 1;
+          globalTrack.appendChild(makePartnerColumn(currentColumn + 7));
+          globalTrack.style.transform = 'translateX(0)';
+          globalTrack.offsetHeight;
+          globalTrack.style.transition = 'transform ' + slideDuration + 'ms cubic-bezier(.22,.7,.2,1)';
+          moving = false;
+        });
+      }
+
+      function startPartnerCarousel() {
+        if (globalTimer) window.clearInterval(globalTimer);
+        globalTimer = window.setInterval(advancePartners, slideDelay);
+      }
+
+      buildInitialColumns();
+      startPartnerCarousel();
+
       window.addEventListener('resize', function () {
-        globalIndex = Math.min(globalIndex, globalMax());
-        globalUpdate(false);
-        globalStart();
+        globalTrack.style.setProperty('--global-column-width', columnWidth() + 'px');
+        buildInitialColumns();
+        moving = false;
       });
-      globalUpdate(false);
-      globalStart();
     }
   }
 
