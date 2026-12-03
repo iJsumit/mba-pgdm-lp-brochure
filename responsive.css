@@ -62,10 +62,6 @@
   .b-footer {
     padding-bottom: 55px;
   }
-
-  .b-schol-strip b {
-    font-size: 18px;
-  }
 }
 
 @media (max-width:1200px) {

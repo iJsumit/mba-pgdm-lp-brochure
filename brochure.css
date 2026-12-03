@@ -2142,30 +2142,8 @@ ul.jqphone-flags-list,
 
 
 /* =========== revised option 3 (content-document sections) =========== */
-/* .b-schol-strip {
-  background: linear-gradient(90deg, #f6dcc0, #cfe6f3);
-  padding: 18px 0;
-  text-align: center;
-}
 
-.b-schol-strip p {
-  margin: 0;
-  color: var(--ink);
-}
-
-.b-schol-strip b {
-  display: block;
-  font-size: clamp(20px, 2.4vw, 28px);
-  font-weight: 800;
-}
-
-.b-schol-strip span {
-  font-size: 14px;
-} */
-
-
-/* ===== Scholarship strip with AACSB and NIRF recognition ===== */
-
+/* ===== Scholarship strip: centered logo and text groups ===== */
 
 .b-schol-strip {
   background: linear-gradient(90deg, #f6dcc0, #cfe6f3);
@@ -2174,16 +2152,16 @@ ul.jqphone-flags-list,
 
 .b-schol-strip__content {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 32px;
+  align-items: flex-start;
+  justify-content: space-around;
+  gap: 70px;
 }
 
 .b-schol-logos {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
-  gap: 24px;
+  gap: 75px;
   flex: 0 0 auto;
 }
 
@@ -2196,20 +2174,22 @@ ul.jqphone-flags-list,
 
 .b-schol-nirf {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 10px;
+  flex-shrink: 0;
 }
 
 .b-schol-nirf img {
-  width: 65px;
+  display: block;
+  width: auto;
   height: 55px;
   object-fit: contain;
 }
 
 .b-schol-nirf strong {
+  color: var(--ink);
   font-size: 30px;
   font-weight: 800;
-  color: var(--ink);
   white-space: nowrap;
 }
 
@@ -2218,26 +2198,46 @@ ul.jqphone-flags-list,
 }
 
 .b-schol-text {
-  flex: 1;
+  flex: 0 0 auto;
   text-align: center;
 }
 
 .b-schol-text b {
   display: block;
-  font-size: clamp(20px, 2.2vw, 28px);
-  font-weight: 800;
   color: var(--ink);
+  font-size: clamp(20px, 2.2vw, 29px);
+  font-weight: 800;
 }
 
 .b-schol-text span {
   display: block;
-  margin-top: 8px;
-  font-size: 13px;
   color: var(--text);
+  font-size: 11px;
+  margin-top: -5px;
 }
+
+
+.b-schol-nirf-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.b-schol-nirf-logo span {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1;
+}
+
 
 /* Mobile */
 @media (max-width: 640px) {
+  .b-schol-strip {
+    padding: 14px 0;
+  }
+
   .b-schol-strip__content {
     flex-direction: column;
     gap: 16px;
@@ -2245,7 +2245,6 @@ ul.jqphone-flags-list,
 
   .b-schol-logos {
     width: 100%;
-    justify-content: center;
     gap: 20px;
   }
 
@@ -2275,101 +2274,6 @@ ul.jqphone-flags-list,
   }
 }
 
-
-.b-schol-item {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.b-schol-aacsb img {
-  display: block;
-  width: 130px;
-  max-height: 55px;
-  object-fit: contain;
-}
-
-.b-schol-nirf {
-  gap: 12px;
-  flex-shrink: 0;
-}
-
-.b-schol-nirf img {
-  display: block;
-  width: 65px;
-  height: 55px;
-  object-fit: contain;
-}
-
-.b-schol-nirf strong {
-  color: var(--ink);
-  font-size: 30px;
-  font-weight: 800;
-  white-space: nowrap;
-}
-
-.b-schol-nirf sup {
-  font-size: 13px;
-}
-
-.b-schol-amount {
-  flex: 1;
-  text-align: right;
-}
-
-.b-schol-amount p {
-  margin: 0;
-  color: var(--ink);
-}
-
-.b-schol-amount b {
-  display: block;
-  font-size: clamp(18px, 2vw, 25px);
-  font-weight: 800;
-}
-
-.b-schol-amount span {
-  font-size: 12px;
-}
-
-/* Mobile */
-@media (max-width: 640px) {
-  .b-schol-strip {
-    padding: 14px 0;
-  }
-
-  .b-schol-strip__content {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 14px 22px;
-  }
-
-  .b-schol-aacsb img {
-    width: 105px;
-  }
-
-  .b-schol-nirf img {
-    width: 48px;
-    height: 42px;
-  }
-
-  .b-schol-nirf strong {
-    font-size: 24px;
-  }
-
-  .b-schol-amount {
-    flex: 0 0 100%;
-    text-align: center;
-  }
-
-  .b-schol-amount b {
-    font-size: 19px;
-  }
-
-  .b-schol-amount span {
-    font-size: 11px;
-  }
-}
 
 
 .b-uspcs {
@@ -3032,6 +2936,28 @@ ul.jqphone-flags-list,
 /* ===== Placement section: balanced, responsive placement highlight ===== */
 #placements {
   padding: 44px 0;
+}
+
+/* Placement image: theme gradient border */
+#placements .b-split-img--wide {
+  padding: 3px;
+  border-radius: 22px;
+  background: linear-gradient(
+    135deg,
+    #e9b98e,
+    #c9b9d9,
+    #b9d9e8
+  );
+  box-shadow: 0 14px 35px rgba(43, 42, 46, .12);
+  overflow: hidden;
+}
+
+#placements .b-split-img--wide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 19px;
+  object-fit: cover;
 }
 
 .b-placement-split {
