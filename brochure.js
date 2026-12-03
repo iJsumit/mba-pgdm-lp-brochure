@@ -347,7 +347,7 @@
       var globalPaused = false;
       var globalResizeTimer = null;
 
-      function globalPageSize() { return 14; }
+      function globalPageSize() { return window.matchMedia('(max-width: 640px)').matches ? 6 : 14; }
       function syncGlobalArrows() {
         var hasMultiple = globalPages.length > 1;
         if (globalPrev) globalPrev.disabled = !hasMultiple || globalPageIndex <= 0;
